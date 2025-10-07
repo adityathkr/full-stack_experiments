@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 2rem;
+    }
+
+    #filter {
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    #products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .product {
+      padding: 1rem;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+    }
+
+    .product h3 {
+      margin: 0.5rem 0;
+      color: #2c3e50;
+    }
+
+    .product p {
+      color: #3498db;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Product Catalog</h2>
+
+  <select id="filter">
+    <option value="all">All Products</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+  </select>
+
+  <div id="products-container"></div>
+
+  <script>
+    const products = [
+      { name: "Laptop", category: "electronics", price: 999 },
+      { name: "Shirt", category: "clothing", price: 25 },
+      { name: "Headphones", category: "electronics", price: 199 }
+    ];
+
+    // Render initial products
+    renderProducts(products);
+
+    // Filter event
+    document.getElementById('filter').addEventListener('change', (e) => {
+      const selected = e.target.value;
+      const filtered = selected === 'all' ? products : products.filter(p => p.category === selected);
+      renderProducts(filtered);
+    });
+
+    // Render function
+    function renderProducts(products) {
+      const container = document.getElementById('products-container');
+      container.innerHTML = products.map(p => `
+        <div class="product">
+          <h3>${p.name}</h3>
+          <p>$${p.price}</p>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
